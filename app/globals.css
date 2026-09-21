@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #e7e1d3;
+  --color-surface: #fdfbf6;
+  --color-surface-soft: #f2ede1;
+  --color-ink: #1e1c15;
+  --color-ink-soft: #8b8471;
+  --color-accent-yellow: #f0c233;
+  --color-accent-red: #ea5a3d;
+  --color-accent-green: #6f8f5b;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .card {
+    @apply rounded-[28px] border border-black/5 bg-surface shadow-[0_2px_24px_rgba(30,28,21,0.06)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-surface transition hover:opacity-90 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:bg-surface-soft disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-red px-6 py-3 text-sm font-semibold text-surface transition hover:opacity-90 disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-black/10 bg-surface-soft px-4 py-3 text-sm text-ink placeholder:text-ink-soft focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-yellow;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold capitalize;
+  }
+
+  .pill-toggle {
+    @apply cursor-pointer rounded-2xl border p-4 text-sm transition;
+  }
+}
