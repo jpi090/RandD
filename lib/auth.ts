@@ -1,7 +1,16 @@
 export const SESSION_COOKIE = "rnd_admin_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
 
-const SECRET = process.env.SESSION_SECRET || "dev-only-insecure-secret-change-me";
+const DEV_SECRET = "dev-only-insecure-secret-change-me";
+
+function getSecret(): string {
+  const secret = process.env.SESSION_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET must be set in production");
+  }
+  return DEV_SECRET;
+}
 
 function base64UrlEncode(bytes: Uint8Array): string {
   let binary = "";
@@ -23,7 +32,7 @@ function base64UrlDecode(str: string): Uint8Array {
 async function getKey(): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(SECRET),
+    new TextEncoder().encode(getSecret()),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"]

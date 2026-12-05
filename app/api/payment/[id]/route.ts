@@ -4,10 +4,25 @@ import { getApplication, updateApplication } from "@/lib/db";
 
 const VALID_METHODS = new Set(["card", "mobile_money"]);
 
+// The demo gateway marks applications as paid without any real charge, so it
+// is only enabled outside production unless explicitly opted in via env.
+function demoPaymentsEnabled(): boolean {
+  if (process.env.ALLOW_DEMO_PAYMENTS === "true") return true;
+  if (process.env.ALLOW_DEMO_PAYMENTS === "false") return false;
+  return process.env.NODE_ENV !== "production";
+}
+
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!demoPaymentsEnabled()) {
+    return NextResponse.json(
+      { error: "Online payment is not available yet. Please contact the department." },
+      { status: 503 }
+    );
+  }
+
   const { id } = await params;
   const application = getApplication(id);
   if (!application) {

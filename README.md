@@ -80,3 +80,11 @@ merchant account and credentials.
 - `middleware.ts` — protects `/admin/*` and `/api/admin/*`
 - `app/` — pages and API routes (App Router)
 - `components/` — shared UI
+
+### Demo payments are disabled in production
+
+`POST /api/payment/[id]` marks an application as paid without any real
+charge, so it returns 503 when `NODE_ENV=production` unless you set
+`ALLOW_DEMO_PAYMENTS=true`. Replace it with a real provider integration
+before going live. In production `SESSION_SECRET` is also required (the app
+refuses to sign sessions without it).
